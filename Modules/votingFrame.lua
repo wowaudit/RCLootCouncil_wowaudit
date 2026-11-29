@@ -1,6 +1,6 @@
 local addon = LibStub("AceAddon-3.0"):GetAddon("RCLootCouncil")
 local RCVotingFrame = addon:GetModule("RCVotingFrame")
-local LibDialog = LibStub("LibDialog-1.1")
+local LibDialog = LibStub("LibDialog-1.0")
 
 local RCwowaudit = addon:GetModule("RCwowaudit")
 local Theme = wowauditTheme

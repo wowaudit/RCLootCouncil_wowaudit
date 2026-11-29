@@ -1,4 +1,4 @@
-local LibDialog = LibStub("LibDialog-1.1")
+local LibDialog = LibStub("LibDialog-1.0")
 local addon = LibStub("AceAddon-3.0"):GetAddon("RCLootCouncil")
 
 LibDialog:Register("RCWOWAUDIT_OUTDATED_MESSAGE", {

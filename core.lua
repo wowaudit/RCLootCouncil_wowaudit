@@ -1,4 +1,4 @@
-local LibDialog = LibStub("LibDialog-1.1")
+local LibDialog = LibStub("LibDialog-1.0")
 
 local addon = LibStub("AceAddon-3.0"):GetAddon("RCLootCouncil")
 local RCwowaudit = addon:NewModule("RCwowaudit", "AceComm-3.0", "AceConsole-3.0", "AceHook-3.0", "AceEvent-3.0",
