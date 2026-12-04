@@ -37,6 +37,10 @@ local function collectLocalCrests()
 end
 
 function wowauditBonusRoll:OnInitialize()
+    if wowauditIsForever then
+        return
+    end
+
     self:RegisterComm(COMM_PREFIX)
 end
 

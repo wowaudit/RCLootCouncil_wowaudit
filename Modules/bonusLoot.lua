@@ -15,6 +15,10 @@ local function store()
 end
 
 function wowauditBonusLoot:OnInitialize()
+    if wowauditIsForever then
+        return
+    end
+
     -- RCLootCouncil registers BONUS_ROLL_RESULT and broadcasts the win to the group,
     -- so there is nothing to parse out of the chat log: anyone who shows up as a
     -- candidate is running RCLootCouncil already.

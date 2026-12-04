@@ -49,6 +49,11 @@ wowauditDifficultyForItem = function(itemString)
         return nil
     end
 
+    -- Every Forever wish is synced as Normal.
+    if wowauditIsForever then
+        return "N"
+    end
+
     local difficulty = nil
     for property in string.gmatch(itemString, "([^:]+)") do
         if difficulties[property] then
@@ -153,7 +158,7 @@ end
 -- (e.g. an old Mythic item reported as "Myth 1/6") from itemContext, so gear passes
 -- strict = true and simply gets no badge when it isn't on a current track.
 wowauditTrackForItem = function(itemStringOrLink, strict)
-    if not itemStringOrLink then
+    if not itemStringOrLink or wowauditIsForever then
         return nil
     end
 
@@ -332,7 +337,7 @@ local function craftedTrackFromIlvl(ilvl)
 end
 
 wowauditCraftedInfoForItem = function(itemStringOrLink)
-    if not itemStringOrLink or not wowauditSparkBonusId then
+    if not itemStringOrLink or not wowauditSparkBonusId or wowauditIsForever then
         return nil
     end
 
@@ -504,7 +509,7 @@ end
 
 -- Crests the player still holds, and how many they can still earn this season.
 wowauditCrestInfo = function(trackName)
-    local currencyID = wowauditCrestCurrencies[trackName]
+    local currencyID = not wowauditIsForever and wowauditCrestCurrencies[trackName]
     if not currencyID then
         return nil
     end
@@ -528,6 +533,10 @@ wowauditCrestInfo = function(trackName)
 end
 
 wowauditCatalystCharges = function()
+    if wowauditIsForever then
+        return nil
+    end
+
     local info = C_CurrencyInfo.GetCurrencyInfo(wowauditCatalystCurrencyID)
     if not info then
         return nil
@@ -542,6 +551,10 @@ end
 
 -- Bonus roll coins, matching what the /rc coins window reports.
 wowauditBonusRollInfo = function()
+    if wowauditIsForever then
+        return nil
+    end
+
     local info = C_CurrencyInfo.GetCurrencyInfo(wowauditBonusRollCurrencyID)
     if not info then
         return nil

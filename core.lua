@@ -4,6 +4,9 @@ local addon = LibStub("AceAddon-3.0"):GetAddon("RCLootCouncil")
 local RCwowaudit = addon:NewModule("RCwowaudit", "AceComm-3.0", "AceConsole-3.0", "AceHook-3.0", "AceEvent-3.0",
     "AceTimer-3.0", "AceSerializer-3.0", "AceBucket-3.0")
 
+-- Classic Forever has no difficulties, upgrade tracks, crests or bonus rolls.
+wowauditIsForever = WOW_PROJECT_CAMELOT ~= nil and WOW_PROJECT_ID == WOW_PROJECT_CAMELOT
+
 wowauditValueDisplay = 'VALUE'
 wowauditDifficultyMatch = 'LENIENT'
 wowauditSharingSetting = 'NEWEST'
