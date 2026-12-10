@@ -478,7 +478,7 @@ priorityLabel = function(rank)
     if not rank then
         return nil
     end
-    return "|cnDIM_GREEN_FONT_COLOR:P" .. rank .. "|r"
+    return "|cnDIM_GREEN_FONT_COLOR:" .. (wowauditIsForever and "SR" or "P") .. rank .. "|r"
 end
 
 trinketPriorityToDisplay = function(itemID, name)
